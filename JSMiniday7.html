@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Mini project Day 7</title>
+    <style>
+        .container {
+  width: 600px;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  margin: auto;
+}
+
+input, button {
+  padding: 8px;
+  margin: 5px 0;
+  width: 200px;
+}
+
+button {
+  background: #4CAF50;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  margin-top: 15px;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+
+th {
+  background: #f2f2f2;
+}
+.box {
+      width: 350px;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    input, button {
+      width: 500px;
+      padding: 8px;
+      margin-top: 8px;
+    }
+    #output {
+      margin-top: 15px;
+      font-weight: bold;
+      color: green;
+    }
+    .right { text-align:right; }
+    .link-btn { background:none;border:none;color:blue;cursor:pointer;text-decoration:underline;padding:0;}
+    </style>
+</head>
+<body>
+    
+    <h3>Project 1</h3>
+    <div class="container">
+    <h2>👨‍💼 Employee Management System</h2>
+
+    <input type="text" id="name" placeholder="Employee Name">
+    <input type="text" id="position" placeholder="Position">
+    <input type="number" id="salary" placeholder="Salary">
+    <button onclick="addEmployee()">Add Employee</button>
+
+    <h3>Employee Records</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Position</th>
+          <th>Salary (₹)</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="employeeTable"></tbody>
+    </table>
+  </div>
+
+  <script>
+function Employee(name, position, salary) {
+  this.name = name;
+  this.position = position;
+  this.salary = salary;
+
+  this.increaseSalary = function (amount) {
+    this.salary += amount;
+  };
+}
+
+let employees = [];
+
+function addEmployee() {
+  let name = document.getElementById("name").value.trim();
+  let position = document.getElementById("position").value.trim();
+  let salary = Number(document.getElementById("salary").value);
+
+  if (name === "" || position === "" || salary <= 0) {
+    alert("Please enter valid details");
+    return;
+  }
+
+  let emp = new Employee(name, position, salary);
+  employees.push(emp);
+  displayEmployees();
+
+  document.getElementById("name").value = "";
+  document.getElementById("position").value = "";
+  document.getElementById("salary").value = "";
+}
+
+function displayEmployees() {
+  let table = document.getElementById("employeeTable");
+  table.innerHTML = "";
+
+  employees.forEach((emp, index) => {
+    let row = document.createElement("tr");
+
+    row.innerHTML = `
+      <td>${emp.name}</td>
+      <td>${emp.position}</td>
+      <td>${emp.salary}</td>
+      <td>
+        <button onclick="increaseEmpSalary(${index})">
+          Increase Salary
+        </button>
+      </td>
+    `;
+
+    table.appendChild(row);
+  });
+}
+
+function increaseEmpSalary(index) {
+  employees[index].increaseSalary(5000);
+  displayEmployees();
+}
+
+  </script>
+  <hr>
+
+  <h3>Project 2</h3>
+  <div class="container">
+    <h2>📚 Library Management System</h2>
+
+    <input type="text" id="title" placeholder="Book Title">
+    <input type="text" id="author" placeholder="Author">
+    <input type="number" id="year" placeholder="Year">
+    <button onclick="addBook()">Add Book</button>
+
+    <input type="text" id="search" placeholder="Search by title" onkeyup="searchBook()">
+
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Author</th>
+          <th>Year</th>
+        </tr>
+      </thead>
+      <tbody id="bookTable"></tbody>
+    </table>
+  </div>
+
+  <script>
+function Book(title, author, year) {
+  this.title = title;
+  this.author = author;
+  this.year = year;
+}
+
+let books = [];
+
+function addBook() {
+  let title = document.getElementById("title").value.trim();
+  let author = document.getElementById("author").value.trim();
+  let year = document.getElementById("year").value;
+
+  if (title === "" || author === "" || year === "") {
+    alert("Please enter all details");
+    return;
+  }
+
+  let book = new Book(title, author, year);
+  books.push(book);
+  displayBooks(books);
+
+  document.getElementById("title").value = "";
+  document.getElementById("author").value = "";
+  document.getElementById("year").value = "";
+}
+
+function displayBooks(bookList) {
+  let table = document.getElementById("bookTable");
+  table.innerHTML = "";
+
+  bookList.forEach(book => {
+    let row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${book.title}</td>
+      <td>${book.author}</td>
+      <td>${book.year}</td>
+    `;
+    table.appendChild(row);
+  });
+}
+
+function searchBook() {
+  let searchText = document.getElementById("search").value.toLowerCase();
+
+  let filteredBooks = books.filter(book =>
+    book.title.toLowerCase().includes(searchText)
+  );
+
+  displayBooks(filteredBooks);
+}
+
+  </script>
+  <hr>
+
+  <h3>Project 3</h3>
+  <div class="box">
+  <h3>🎓 Student Grade System</h3>
+
+  <input type="text" id="name" placeholder="Student Name">
+  <input type="number" id="marks" placeholder="Marks">
+
+  <button onclick="showResult()">Show Result</button>
+
+  <div id="output"></div>
+</div>
+
+<script>
+  function showResult() {
+    let name = document.getElementById("name").value;
+    let marks = Number(document.getElementById("marks").value);
+    let grade = "";
+
+    if (marks >= 90) grade = "A";
+    else if (marks >= 75) grade = "B";
+    else if (marks >= 60) grade = "C";
+    else grade = "D";
+
+    document.getElementById("output").innerHTML =
+      `Name: ${name}<br>Marks: ${marks}<br>Grade: ${grade}`;
+  }
+</script>
+
+  <hr>
+
+
+  <h3>Project 4</h3>
+  <h3>Budget Manager</h3>
+  <input id="income" type="number" placeholder="Income">
+  <button onclick="addIncome()">Add Income</button>
+
+<input id="expense" type="number" placeholder="Expense">
+<button onclick="addExpense()">Add Expense</button>
+
+<p id="out"></p>
+
+<script>
+let totalIncome = 0;
+let totalExpense = 0;
+
+function addIncome() {
+  totalIncome += +income.value;
+  show();
+}
+
+function addExpense() {
+  totalExpense += +expense.value;
+  show();
+}
+
+function show() {
+  out.innerHTML =
+    `Income: ₹${totalIncome}<br>
+     Expense: ₹${totalExpense}<br>
+     Balance: ₹${totalIncome - totalExpense}`;
+}
+</script>
+<hr>
+
+<h3>Project 5</h3>
+<div class="box">
+  <h3>🛒 Shopping Cart</h3>
+
+  <input id="pname" placeholder="Product name">
+  <input id="pprice" type="number" placeholder="Price">
+  <button id="addBtn">Add to cart</button>
+
+  <table id="cartTable">
+    <thead>
+      <tr><th>Item</th><th class="right">Price</th><th></th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <p id="total" class="right"><strong>Total: ₹0</strong></p>
+</div>
+
+<script>
+  const cart = [];
+
+  const pname = document.getElementById('pname');
+  const pprice = document.getElementById('pprice');
+  const cartBody = document.querySelector('#cartTable tbody');
+  const totalEl = document.getElementById('total');
+  const addBtn = document.getElementById('addBtn');
+
+  addBtn.onclick = () => {
+    const name = pname.value.trim();
+    const price = Number(pprice.value);
+    if (!name || price <= 0) return; 
+
+    cart.push({ name, price });
+    pname.value = '';
+    pprice.value = '';
+    renderCart();
+  };
+
+  function removeItem(idx) {
+    cart.splice(idx, 1);
+    renderCart();
+  }
+
+  function renderCart() {
+    cartBody.innerHTML = ''; 
+    let total = 0;
+
+    cart.forEach((item, i) => {
+      total += item.price;
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${item.name}</td>
+        <td class="right">₹${item.price.toFixed(2)}</td>
+        <td class="right"><button class="link-btn" onclick="removeItem(${i})">Remove</button></td>
+      `;
+      cartBody.appendChild(row);
+    });
+
+    totalEl.innerHTML = `<strong>Total: ₹${total.toFixed(2)}</strong>`;
+  }
+</script>
+<hr>
+
+<h3>Project 6</h3>
+<div class="box">
+  <h3>🏦 Bank Account</h3>
+
+  <input type="number" id="amount" placeholder="Enter Amount">
+
+  <button onclick="depositMoney()">Deposit</button>
+  <button onclick="withdrawMoney()">Withdraw</button>
+
+  <div id="output1"></div>
+</div>
+
+<script>
+  // Constructor Function
+  function BankAccount(accountNumber, balance) {
+    this.accountNumber = accountNumber;
+    this.balance = balance;
+  }
+
+  // Deposit method
+  BankAccount.prototype.deposit = function (amount) {
+    this.balance += amount;
+  };
+
+  // Withdraw method
+  BankAccount.prototype.withdraw = function (amount) {
+    if (amount > this.balance) {
+      return "❌ Insufficient balance";
+    }
+    this.balance -= amount;
+    return "✅ Withdrawal successful";
+  };
+
+  // Create account
+  const account = new BankAccount(101, 1000);
+
+  function depositMoney() {
+    let amt = Number(document.getElementById("amount").value);
+    if (amt > 0) {
+      account.deposit(amt);
+      showBalance("Deposit successful");
+    }
+  }
+
+  function withdrawMoney() {
+    let amt = Number(document.getElementById("amount").value);
+    let message = account.withdraw(amt);
+    showBalance(message);
+  }
+
+  function showBalance(msg) {
+    document.getElementById("output1").innerHTML =
+      `${msg}<br>Current Balance: ₹${account.balance}`;
+    document.getElementById("amount").value = "";
+  }
+</script>
+
+
+  
+
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Mini Project Day 8</title>
+    <style>
+        .box {
+      width: 400px;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    input, button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 8px;
+    }
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+    .highlight {
+      color: green;
+      font-weight: bold;
+    }
+    .small {
+      color: blue;
+      font-weight: bold;
+    }
+    </style>
+</head>
+<body>
+    
+    <h3>Project 1</h3>
+    <div class="box">
+  <h3>👤 Username Generator</h3>
+
+  <input type="text" id="fname" placeholder="First Name">
+  <input type="text" id="lname" placeholder="Last Name">
+
+  <button onclick="generateUsername()">Generate Username</button>
+
+  <div id="output"></div>
+</div>
+
+<script>
+  function generateUsername() {
+    let first = document.getElementById("fname").value.trim().toLowerCase();
+    let last = document.getElementById("lname").value.trim().toLowerCase();
+
+    if (first.length < 3 || last.length < 3) {
+      document.getElementById("output").innerHTML =
+        "❌ Names must have at least 3 letters";
+      return;
+    }
+
+    let randomNum = Math.floor(100 + Math.random() * 900);
+
+    let username =
+      first.slice(0, 3) +
+      last.slice(0, 3) +
+      randomNum;
+
+    document.getElementById("output").innerHTML =
+      `Generated Username: <strong>${username}</strong>`;
+  }
+</script>
+<hr>
+
+<h3>Project 2</h3>
+<div class="box">
+  <h3>🔁 Palindrome Checker</h3>
+
+  <input type="text" id="textInput" placeholder="Enter a word or sentence">
+  <button onclick="checkPalindrome()">Check</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+  function checkPalindrome() {
+    let text = document.getElementById("textInput").value;
+
+    let cleanText = text
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, "");
+
+    let reversed = cleanText.split("").reverse().join("");
+
+    let result = (cleanText === reversed)
+      ? "✅ Palindrome"
+      : "❌ Not a Palindrome";
+
+    document.getElementById("result").innerHTML = result;
+  }
+</script>
+<hr>
+
+<h3>Project 3</h3>
+<div class="box">
+  <h3>🔁 Text Reverser</h3>
+
+  <input type="text" id="text" placeholder="Enter text">
+  <button onclick="reverseText()">Reverse</button>
+
+  <div id="output1"></div>
+</div>
+
+<script>
+  function reverseText() {
+    const input = document.getElementById("text").value;
+    const reversed = input.split("").reverse().join("");
+    document.getElementById("output1").innerHTML =
+      `Reversed Text: <strong>${reversed}</strong>`;
+  }
+</script>
+<hr>
+
+
+<h3>Project 4</h3>
+<div class="box">
+  <h3>🧮 Word Counter</h3>
+
+  <input type="text" id="sentence" placeholder="Enter a sentence">
+  <button onclick="countWords()">Count Words</button>
+
+  <div id="output2"></div>
+</div>
+
+<script>
+  function countWords() {
+    let text = document.getElementById("sentence").value.trim();
+
+    if (text === "") {
+      document.getElementById("output2").innerHTML = "Word Count: 0";
+      return;
+    }
+
+    let words = text.split(" ");
+
+    document.getElementById("output2").innerHTML =
+      `Word Count: <strong>${words.length}</strong>`;
+  }
+</script>
+<hr>
+
+<h3>Project 5</h3>
+<div class="box">
+  <h3>📧 Email Formatter & Validator</h3>
+
+  <input type="text" id="email" placeholder="Enter your email">
+  <button onclick="validateEmail()">Validate</button>
+
+  <div id="output3"></div>
+</div>
+
+<script>
+  function validateEmail() {
+    let email = document.getElementById("email").value.trim();
+
+    let regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+    if (!regex.test(email)) {
+      document.getElementById("output3").innerHTML =
+        "❌ Invalid Email Format";
+      return;
+    }
+
+    let parts = email.split("@");
+    let username = parts[0];
+    let domain = parts[1];
+
+    document.getElementById("output3").innerHTML = `
+      ✅ Valid Email<br>
+      Username: <strong>${username}</strong><br>
+      Domain: <strong>${domain}</strong>
+    `;
+  }
+</script>
+<hr>
+
+<h3>Project 6</h3>
+<div class="box">
+  <h3>🔤 Sentence Transformer</h3>
+
+  <textarea id="sentence1" rows="3" placeholder="Enter a sentence"></textarea>
+  <button onclick="transform()">Transform</button>
+
+  <div class="output" id="output4"></div>
+</div>
+
+<script>
+  function transform() {
+    let text = document.getElementById("sentence1").value.trim();
+    if (text === "") return;
+
+    let words = text.split(/\s+/);
+
+    let capitalized = words
+      .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(" ");
+
+    let wordCount = words.length;
+    let charCount = text.length;
+
+    let kebab = words.join("-").toLowerCase();
+    let snake = words.join("_").toLowerCase();
+
+    let longest = words.reduce((a, b) => b.length > a.length ? b : a);
+    let shortest = words.reduce((a, b) => b.length < a.length ? b : a);
+
+    document.getElementById("output4").innerHTML = `
+      <strong>Capitalized:</strong> ${capitalized}<br>
+      <strong>Total Words:</strong> ${wordCount}<br>
+      <strong>Total Characters:</strong> ${charCount}<br>
+      <strong>Kebab Case:</strong> ${kebab}<br>
+      <strong>Snake Case:</strong> ${snake}<br>
+      <strong>Longest Word:</strong> <span class="highlight">${longest}</span><br>
+      <strong>Shortest Word:</strong> <span class="small">${shortest}</span>
+    `;
+  }
+</script>
+
+
+
+
+
+</body>
+</html>

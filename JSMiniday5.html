@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript MiniProject Day 5</title>
+    <style>
+    input, button {
+      margin: 5px 0;
+      padding: 6px;
+    }
+    input, button {
+      padding: 6px;
+      margin: 5px 0;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    </style>
+</head>
+<body>
+    
+    <h3>Project 1</h3>
+    <h2>Student Grade Calculator</h2>
+
+  <label>Subject 1:</label><br>
+  <input type="number" id="sub1"><br>
+
+  <label>Subject 2:</label><br>
+  <input type="number" id="sub2"><br>
+
+  <label>Subject 3:</label><br>
+  <input type="number" id="sub3"><br>
+
+  <label>Subject 4:</label><br>
+  <input type="number" id="sub4"><br>
+
+  <label>Subject 5:</label><br>
+  <input type="number" id="sub5"><br><br>
+
+  <button onclick="calculateGrade()">Calculate Grade</button>
+
+  <h3 id="result"></h3>
+
+  <script>
+     function calculateGrade() {
+      let m1 = Number(document.getElementById("sub1").value);
+      let m2 = Number(document.getElementById("sub2").value);
+      let m3 = Number(document.getElementById("sub3").value);
+      let m4 = Number(document.getElementById("sub4").value);
+      let m5 = Number(document.getElementById("sub5").value);
+
+      if (
+        isNaN(m1) || isNaN(m2) || isNaN(m3) || 
+        isNaN(m4) || isNaN(m5)
+      ) {
+        document.getElementById("result").innerHTML =
+          "Please enter marks for all subjects";
+        return;
+      }
+
+      let total = m1 + m2 + m3 + m4 + m5;
+      let average = total / 5;
+      let grade;
+
+      if (average >= 90) {
+        grade = "A";
+      } else if (average >= 75) {
+        grade = "B";
+      } else if (average >= 50) {
+        grade = "C";
+      } else {
+        grade = "F";
+      }
+
+      document.getElementById("result").innerHTML =
+        "Total Marks: " + total +
+        "<br>Average: " + average.toFixed(2) +
+        "<br>Grade: " + grade;
+    }
+  </script>
+  <hr>
+
+  <h3>Project 2</h3>
+   <h2>Grocery Shopping List</h2>
+
+  <input type="text" id="itemInput" placeholder="Enter grocery item">
+  <button onclick="addItem()">Add Item</button>
+
+  <br><br>
+
+  <input type="text" id="removeInput" placeholder="Enter item name to remove">
+  <button onclick="removeItem()">Remove Item</button>
+
+  <h3>Grocery List</h3>
+  <ul id="groceryList"></ul>
+
+  <p id="message"></p>
+
+  <script>
+    let groceries = [];
+
+    function addItem() {
+      let item = document.getElementById("itemInput").value.trim();
+
+      if (item === "") {
+        document.getElementById("message").innerHTML =
+          "Please enter an item name";
+        return;
+      }
+
+      groceries.push(item);
+      document.getElementById("itemInput").value = "";
+      document.getElementById("message").innerHTML =
+        `"${item}" added to the list`;
+
+      displayItems();
+    }
+
+    function removeItem() {
+      let item = document.getElementById("removeInput").value.trim();
+      let index = groceries.indexOf(item);
+
+      if (index === -1) {
+        document.getElementById("message").innerHTML =
+          "Item not found in the list";
+        return;
+      }
+
+      groceries.splice(index, 1);
+      document.getElementById("removeInput").value = "";
+      document.getElementById("message").innerHTML =
+        `"${item}" removed from the list`;
+
+      displayItems();
+    }
+
+    function displayItems() {
+      let list = document.getElementById("groceryList");
+      list.innerHTML = "";
+
+      groceries.forEach((item) => {
+        let li = document.createElement("li");
+        li.innerText = item;
+        list.appendChild(li);
+      });
+    }
+  </script>
+  <hr>
+
+
+  <h3>Project 3</h3>
+  <h2>Tip Calculator</h2>
+
+  <label>Bill Amount:</label><br>
+  <input type="number" id="bill" placeholder="Enter bill amount"><br>
+
+  <label>Tip Percentage:</label><br>
+  <input type="number" id="tipPercent" placeholder="Enter tip %"><br><br>
+
+  <button onclick="calculate()">Calculate</button>
+
+  <h3 id="result1"></h3>
+
+  <script>
+    function calculateTip(bill, tipPercent) {
+      return (bill * tipPercent) / 100;
+    }
+
+    function calculateTotal(bill, tip) {
+      return bill + tip;
+    }
+
+    function calculate() {
+      let bill = Number(document.getElementById("bill").value);
+      let tipPercent = Number(document.getElementById("tipPercent").value);
+
+      if (bill <= 0 || tipPercent < 0 || isNaN(bill) || isNaN(tipPercent)) {
+        document.getElementById("result").innerHTML =
+          "Please enter valid values";
+        return;
+      }
+
+      let tip = calculateTip(bill, tipPercent);
+      let total = calculateTotal(bill, tip);
+
+      document.getElementById("result1").innerHTML =
+        "Tip Amount: ₹" + tip.toFixed(2) +
+        "<br>Total Amount: ₹" + total.toFixed(2);
+    }
+  </script>
+  <hr>
+
+
+  <h3>Project 4</h3>
+  <h3>Basic To-Do List (Console Version)</h3>
+
+  <script>
+let tasks = [];
+
+function addTask(taskName) {
+  if (taskName === "") {
+    console.log("Task name cannot be empty");
+    return;
+  }
+  tasks.push(taskName);
+  console.log(`Task added: "${taskName}"`);
+}
+
+function viewTasks() {
+  if (tasks.length === 0) {
+    console.log("No tasks available");
+    return;
+  }
+
+  console.log("To-Do List:");
+  tasks.forEach((task, index) => {
+    console.log(`${index}: ${task}`);
+  });
+}
+
+function deleteTask(index) {
+  if (index < 0 || index >= tasks.length) {
+    console.log("Invalid task index");
+    return;
+  }
+
+  let removedTask = tasks.splice(index, 1);
+  console.log(`Task deleted: "${removedTask[0]}"`);
+}
+addTask("Buy groceries");
+addTask("Complete homework");
+addTask("Call mom");
+
+viewTasks();
+
+deleteTask(1);
+
+viewTasks();
+
+
+  </script>
+  <hr>
+
+  <h3>Project 5</h3>
+  <h2>Bill Splitting Calculator</h2>
+
+  <label>Total Bill Amount:</label><br>
+  <input type="number" id="bill1" placeholder="Enter bill amount"><br>
+
+  <label>Number of People:</label><br>
+  <input type="number" id="people" placeholder="Enter number of people"><br>
+
+  <label>Tip Percentage:</label><br>
+  <input type="number" id="tip" placeholder="Enter tip % (optional)"><br><br>
+
+  <button onclick="splitBill()">Calculate</button>
+
+  <h3 id="result2"></h3>
+
+  <script>
+    function splitBill() {
+      let bill = document.getElementById("bill1").value;
+      let people = document.getElementById("people").value;
+      let tip = document.getElementById("tip").value;
+
+      bill = Number(bill);
+      people = Number(people);
+      tip = Number(tip);
+
+      if (bill <= 0 || people <= 0 || isNaN(bill) || isNaN(people)) {
+        document.getElementById("result2").innerHTML =
+          "Please enter valid bill amount and number of people";
+        return;
+      }
+
+      let tipAmount = (bill * tip) / 100;
+      let total = bill + tipAmount;
+      let perPerson = total / people;
+
+      document.getElementById("result2").innerHTML =
+        "Tip Amount: ₹" + tipAmount.toFixed(2) +
+        "<br>Total Bill: ₹" + total.toFixed(2) +
+        "<br>Each Person Pays: ₹" + perPerson.toFixed(2);
+    }
+  </script>
+  <hr>
+
+  <h3>Project 6</h3>
+  <h2>Shopping Cart</h2>
+
+  <div>
+    <input type="text" id="itemName" placeholder="Item name">
+    <input type="number" id="itemPrice" placeholder="Item price">
+    <button onclick="addItem()">Add</button>
+  </div>
+  <div>
+    <input type="number" id="removeIndex" placeholder="Item number to remove">
+    <button onclick="removeItem()">Remove</button>
+  </div>
+
+  <h3>Cart Items</h3>
+  <ul id="cartList"></ul>
+
+  <h3 id="total">Total: ₹0</h3>
+  <p id="message"></p>
+
+  <script>
+    let cart = [];
+
+    function displayCart() {
+      const list = document.getElementById("cartList");
+      list.innerHTML = ""; 
+
+      let total = 0;
+      cart.forEach((item, idx) => {
+        const li = document.createElement("li");
+        li.innerText = `${idx + 1}. ${item.name} - ₹${item.price}`;
+        list.appendChild(li);
+        total += item.price;
+      });
+
+      document.getElementById("total").innerText = "Total: ₹" + total.toFixed(2);
+    }
+
+    function addItem() {
+      let name = document.getElementById("itemName").value.trim();
+      let price = Number(document.getElementById("itemPrice").value);
+
+      if (name === "" || price <= 0 || isNaN(price)) {
+        document.getElementById("message").innerText =
+          "Enter a valid item name and price";
+        return;
+      }
+
+      cart.push({ name, price });
+      document.getElementById("message").innerText =
+        `"${name}" added to cart`;
+
+     
+      document.getElementById("itemName").value = "";
+      document.getElementById("itemPrice").value = "";
+
+      displayCart();
+    }
+
+    
+    function removeItem() {
+      let idx = Number(document.getElementById("removeIndex").value) - 1;
+
+      if (isNaN(idx) || idx < 0 || idx >= cart.length) {
+        document.getElementById("message").innerText =
+          "Invalid item number";
+        return;
+      }
+
+      const removed = cart.splice(idx, 1)[0];
+      document.getElementById("message").innerText =
+        `"${removed.name}" removed from cart`;
+
+      document.getElementById("removeIndex").value = "";
+      displayCart();
+    }
+
+    displayCart();
+  </script>
+  
+
+
+</body>
+</html>

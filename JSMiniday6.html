@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Mini Project Day 6</title>
+    <style>
+    .box {
+      width: 300px;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    input, button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 10px;
+    }
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+     .container {
+      width: 400px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    input, button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 8px;
+    }
+    button {
+      cursor: pointer;
+    }
+    ul {
+      margin-top: 15px;
+    }
+    .average {
+      margin-top: 15px;
+      font-weight: bold;
+      color: green;
+    }
+    .container1 {
+  width: 400px;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  margin: auto;
+}
+
+h2 {
+  text-align: center;
+}
+
+.form {
+  margin-bottom: 15px;
+}
+
+input, button {
+  width: 100%;
+  padding: 8px;
+  margin-top: 8px;
+}
+
+button {
+  background: #4CAF50;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #45a049;
+}
+
+ul {
+  margin-top: 10px;
+}
+
+    </style>
+</head>
+<body>
+    
+    <h3>Project 1</h3>
+    <div class="box">
+    <h3>Movie Booking</h3>
+
+    <input type="text" id="movieName" placeholder="Enter movie name">
+    <button onclick="bookMovie()">Book Ticket</button>
+
+    <p id="result"></p>
+  </div>
+
+  <script>
+    let movies = ["Avatar", "Inception", "Titanic", "Joker", "Interstellar"];
+
+    function bookMovie() {
+      
+      let userMovie = document.getElementById("movieName").value.trim();
+
+      if (movies.includes(userMovie)) {
+        
+        document.getElementById("result").innerHTML = "🎟️ Ticket booked";
+        document.getElementById("result").style.color = "green";
+      } else {
+        document.getElementById("result").innerHTML = "❌ Movie not available";
+        document.getElementById("result").style.color = "red";
+      }
+    }
+  </script>
+  <hr>
+
+
+  <h3>Project 2</h3>
+  <div class="container">
+  <h3>Product Inventory</h3>
+
+  <input type="text" id="productName" placeholder="Product Name">
+  <input type="number" id="productQty" placeholder="Quantity">
+  <button onclick="addProduct()">Add Product</button>
+
+  <input type="text" id="removeName" placeholder="Product Name to Remove">
+  <button onclick="removeProduct()">Remove Product</button>
+
+  <h4>Available Products</h4>
+  <ul id="inventoryList"></ul>
+</div>
+
+<script>
+  let inventory = [
+    { name: "Laptop", quantity: 5 },
+    { name: "Mobile", quantity: 10 }
+  ];
+
+  function displayInventory() {
+    let list = document.getElementById("inventoryList");
+    list.innerHTML = "";
+
+    inventory.forEach(product => {
+      let li = document.createElement("li");
+      li.textContent = `${product.name} - Qty: ${product.quantity}`;
+      list.appendChild(li);
+    });
+  }
+
+  function addProduct() {
+    let name = document.getElementById("productName").value.trim();
+    let qty = Number(document.getElementById("productQty").value);
+
+    if (name === "" || qty <= 0) {
+      alert("Please enter valid product details");
+      return;
+    }
+
+    inventory.push({ name: name, quantity: qty });
+    displayInventory();
+
+    document.getElementById("productName").value = "";
+    document.getElementById("productQty").value = "";
+  }
+
+  function removeProduct() {
+    let removeName = document.getElementById("removeName").value.trim();
+
+    inventory = inventory.filter(product => product.name !== removeName);
+    displayInventory();
+
+    document.getElementById("removeName").value = "";
+  }
+
+  displayInventory();
+</script>
+<hr>
+
+<h3>Project 3</h3>
+<div class="container">
+  <h3>📚 Library Book Tracker</h3>
+
+  <input type="text" id="borrowTitle" placeholder="Book title to borrow">
+  <button onclick="borrowBook()">Borrow Book</button>
+
+  <input type="text" id="returnTitle" placeholder="Book title to return">
+  <button onclick="returnBook()">Return Book</button>
+
+  <h4>Borrowed Books</h4>
+  <ul id="borrowedList"></ul>
+</div>
+
+<script>
+  let books = [
+    { title: "Harry Potter", author: "J.K. Rowling", isBorrowed: false },
+    { title: "The Alchemist", author: "Paulo Coelho", isBorrowed: true },
+    { title: "Wings of Fire", author: "A.P.J. Abdul Kalam", isBorrowed: false }
+  ];
+
+  function borrowBook() {
+    let title = document.getElementById("borrowTitle").value.trim();
+
+    let book = books.find(b => b.title === title);
+
+    if (book) {
+      book.isBorrowed = true;
+      alert("Book borrowed successfully");
+    } else {
+      alert("Book not found");
+    }
+
+    displayBorrowedBooks();
+    document.getElementById("borrowTitle").value = "";
+  }
+
+  function returnBook() {
+    let title = document.getElementById("returnTitle").value.trim();
+
+    let book = books.find(b => b.title === title);
+
+    if (book) {
+      book.isBorrowed = false;
+      alert("Book returned successfully");
+    } else {
+      alert("Book not found");
+    }
+
+    displayBorrowedBooks();
+    document.getElementById("returnTitle").value = "";
+  }
+
+  function displayBorrowedBooks() {
+    let list = document.getElementById("borrowedList");
+    list.innerHTML = "";
+
+    let borrowedBooks = books.filter(book => book.isBorrowed);
+
+    borrowedBooks.forEach(book => {
+      let li = document.createElement("li");
+      li.textContent = `${book.title} by ${book.author}`;
+      list.appendChild(li);
+    });
+  }
+
+  displayBorrowedBooks();
+</script>
+<hr>
+
+<h3>Project 4</h3>
+<div class="container">
+  <h3>👨‍💼 Employee Management System</h3>
+
+  <input type="text" id="empName" placeholder="Employee Name">
+  <input type="text" id="empRole" placeholder="Employee Role">
+  <input type="number" id="empSalary" placeholder="Employee Salary">
+  <button onclick="addEmployee()">Add Employee</button>
+
+  <input type="text" id="removeName" placeholder="Employee Name to Remove">
+  <button onclick="removeEmployee()">Remove Employee</button>
+
+  <button onclick="calculateAverage()">Calculate Average Salary</button>
+  <button onclick="listRoles()">List All Roles</button>
+
+  <div class="output" id="averageSalary"></div>
+
+  <h4>Employees</h4>
+  <ul id="employeeList"></ul>
+
+  <h4>Roles (No Duplicates)</h4>
+  <ul id="roleList"></ul>
+</div>
+
+<script>
+  let employees = [
+    { name: "Monisha", role: "Developer", salary: 50000 },
+    { name: "Arun", role: "Designer", salary: 45000 },
+    { name: "Priya", role: "Developer", salary: 55000 }
+  ];
+
+  function displayEmployees() {
+    let list = document.getElementById("employeeList");
+    list.innerHTML = "";
+
+    employees.forEach(emp => {
+      let li = document.createElement("li");
+      li.textContent = `${emp.name} - ${emp.role} - ₹${emp.salary}`;
+      list.appendChild(li);
+    });
+  }
+
+  function addEmployee() {
+    let name = document.getElementById("empName").value.trim();
+    let role = document.getElementById("empRole").value.trim();
+    let salary = Number(document.getElementById("empSalary").value);
+
+    if (name === "" || role === "" || salary <= 0) {
+      alert("Please enter valid employee details");
+      return;
+    }
+
+    employees.push({ name, role, salary });
+    displayEmployees();
+
+    document.getElementById("empName").value = "";
+    document.getElementById("empRole").value = "";
+    document.getElementById("empSalary").value = "";
+  }
+
+  function removeEmployee() {
+    let removeName = document.getElementById("removeName").value.trim();
+    employees = employees.filter(emp => emp.name !== removeName);
+    displayEmployees();
+    document.getElementById("removeName").value = "";
+  }
+
+  function calculateAverage() {
+    if (employees.length === 0) {
+      document.getElementById("averageSalary").textContent = "No employees available";
+      return;
+    }
+
+    let total = employees.reduce((sum, emp) => sum + emp.salary, 0);
+    let average = (total / employees.length).toFixed(2);
+
+    document.getElementById("averageSalary").textContent =
+      `Average Salary: ₹${average}`;
+  }
+
+  function listRoles() {
+    let roles = [...new Set(employees.map(emp => emp.role))];
+    let roleList = document.getElementById("roleList");
+    roleList.innerHTML = "";
+
+    roles.forEach(role => {
+      let li = document.createElement("li");
+      li.textContent = role;
+      roleList.appendChild(li);
+    });
+  }
+
+  displayEmployees();
+</script>
+<hr>
+
+
+<h3>Project 5</h3>
+<div class="container1">
+    <h2>📦 Product Inventory System</h2>
+
+    <div class="form">
+      <input type="text" id="productName" placeholder="Product Name">
+      <input type="number" id="productQty" placeholder="Quantity">
+      <button onclick="addProduct()">Add Product</button>
+    </div>
+
+    <div class="form">
+      <input type="text" id="removeProduct" placeholder="Product Name to Remove">
+      <button onclick="removeProduct()">Remove Product</button>
+    </div>
+
+    <h3>Available Products</h3>
+    <ul id="inventoryList"></ul>
+  </div>
+
+  <script>
+let inventory1 = [
+  { name: "Laptop", quantity: 5 },
+  { name: "Mobile", quantity: 10 }
+];
+
+
+function displayInventory() {
+  let list = document.getElementById("inventoryList");
+  list.innerHTML = "";
+
+  inventory.forEach(product => {
+    let li = document.createElement("li");
+    li.textContent = `${product.name} - Quantity: ${product.quantity}`;
+    list.appendChild(li);
+  });
+}
+
+
+function addProduct() {
+  let name = document.getElementById("productName").value.trim();
+  let qty = Number(document.getElementById("productQty").value);
+
+  if (name === "" || qty <= 0) {
+    alert("Enter valid product details");
+    return;
+  }
+
+  inventory1.push({ name, quantity: qty });
+  displayInventory();
+
+  document.getElementById("productName").value = "";
+  document.getElementById("productQty").value = "";
+}
+
+
+function removeProduct() {
+  let name = document.getElementById("removeProduct").value.trim();
+
+  inventory = inventory1.filter(product => product.name !== name);
+  displayInventory();
+
+  document.getElementById("removeProduct").value = "";
+}
+
+
+displayInventory();
+</script>
+<hr>
+
+
+<h3>Project 6</h3>
+<div class="container">
+  <h3>🎓 Student Record Management</h3>
+
+  <ul id="studentList"></ul>
+
+  <div class="average" id="averageMarks"></div>
+</div>
+
+<script>
+  let students = [
+    { name: "Monisha", age: 20, marks: 85 },
+    { name: "Arun", age: 21, marks: 78 },
+    { name: "Priya", age: 19, marks: 92 }
+  ];
+
+  let totalMarks = 0;
+  let list = document.getElementById("studentList");
+
+  for (let i = 0; i < students.length; i++) {
+    let student = students[i];
+    totalMarks += student.marks;
+
+    let li = document.createElement("li");
+    li.textContent =
+      `Name: ${student.name}, Age: ${student.age}, Marks: ${student.marks}`;
+    list.appendChild(li);
+  }
+
+  let average = totalMarks / students.length;
+
+  document.getElementById("averageMarks").textContent =
+    `Class Average Marks: ${average.toFixed(2)}`;
+</script>
+
+
+
+
+
+</body>
+</html>

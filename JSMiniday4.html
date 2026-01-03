@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Mini Project Day 4</title>
+    <style>
+        p{
+            color:red;
+        }
+        div{
+            color: blue;
+        }
+        input, button {
+      padding: 6px;
+      margin: 5px 0;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    </style>
+</head>
+<body>
+    
+    <h3>Project 1</h3>
+    <h2>Multiplication Table Generator</h2>
+
+  <input type="number" id="num" placeholder="Enter a number">
+  <button onclick="generateTable()">Generate Table</button>
+
+  <div id="output"></div>
+
+  <script>
+    function generateTable() {
+      let number = document.getElementById("num").value;
+      let result = "";
+
+      for (let i = 1; i <= 10; i++) {
+        result += number + " x " + i + " = " + (number * i) + "<br>";
+      }
+
+      document.getElementById("output").innerHTML = result;
+    }
+  </script>
+  <hr>
+
+  <h3>Project 2</h3>
+  <h2>Sum of Digits of a Number</h2>
+  <input type="number" id="num1" placeholder="Enter a positive number">
+  <button onclick="sumDigits()">Find Sum</button>
+
+  <p id="result"></p>
+
+  <script>
+    function sumDigits() {
+      let number = document.getElementById("num1").value;
+      number = Number(number); // convert to number
+
+      let sum = 0;
+
+      if (number <= 0 || isNaN(number)) {
+        document.getElementById("result").innerHTML =
+          "Please enter a positive number";
+        return;
+      }
+
+      while (number > 0) {
+        let digit = number % 10;
+        sum += digit;
+        number = Math.floor(number / 10);
+      }
+
+      document.getElementById("result").innerHTML =
+        "Sum of digits = " + sum;
+    }
+  </script>
+  <hr>
+
+  <h3>Project 3</h3>
+
+  <input type="number" id="num3" placeholder="Enter a number">
+  <button onclick="findMultiples()">Show Multiples</button>
+
+  <p id="output1"></p>
+
+  <script>
+    function findMultiples() {
+      let number = Number(document.getElementById("num3").value);
+      let result = "";
+
+      if (number <= 0 || isNaN(number)) {
+        document.getElementById("output1").innerHTML =
+          "Please enter a valid positive number";
+        return;
+      }
+
+      for (let i = 1; i <= 100; i++) {
+        if (i % number === 0) {
+          result += i + " ";
+        }
+      }
+
+      document.getElementById("output1").innerHTML =
+        "Multiples of " + number + " up to 100:<br>" + result;
+    }
+  </script>
+  <hr>
+
+  <h3>Project 4</h3>
+  <h2>Star Pattern</h2>
+  <pre id="pattern"></pre>
+
+  <script>
+    let rows = 5;        // number of rows
+    let output = "";
+
+    for (let i = 1; i <= rows; i++) {
+      for (let j = 1; j <= i; j++) {
+        output += "* ";
+      }
+      output += "\n";
+    }
+
+    document.getElementById("pattern").textContent = output;
+  </script>
+  <hr>
+
+  <h3>Project 5</h3>
+  <h2>ATM Cash Withdrawal System</h2>
+
+  <label>Enter Withdrawal Amount:</label><br><br>
+  <input type="number" id="amount" placeholder="Enter amount"><br><br>
+
+  <button onclick="withdraw()">Withdraw</button>
+
+  <p id="message"></p>
+
+  <script>
+    let balance = 10000; // initial balance
+
+    function withdraw() {
+      let amount = Number(document.getElementById("amount").value);
+      let message = document.getElementById("message");
+
+      if (amount <= 0 || isNaN(amount)) {
+        message.innerHTML = "Please enter a valid amount";
+      } 
+      else if (amount % 100 !== 0) {
+        message.innerHTML = "Amount must be in multiples of 100";
+      } 
+      else if (amount > balance) {
+        message.innerHTML = "Insufficient balance";
+      } 
+      else {
+        balance -= amount;
+        message.innerHTML =
+          "Withdrawal successful!<br>Remaining balance: ₹" + balance;
+      }
+    }
+  </script>
+  <hr>
+
+  <h3>Project 6</h3>
+  <h2>Shopping Cart System</h2>
+
+  <!-- Add Item -->
+  <h3>Add Item</h3>
+  <input type="text" id="itemName" placeholder="Item name">
+  <input type="number" id="itemPrice" placeholder="Item price">
+  <button onclick="addItem()">Add to Cart</button>
+
+  <!-- Remove Item -->
+  <h3>Remove Item</h3>
+  <input type="number" id="removeIndex" placeholder="Item number">
+  <button onclick="removeItem()">Remove</button>
+
+  <!-- Exit -->
+  <h3>Exit Shopping</h3>
+  <input type="text" id="exitInput" placeholder="Type exit">
+  <button onclick="exitShopping()">Exit</button>
+
+  <!-- Cart Display -->
+  <h3>Cart Items</h3>
+  <ul id="cartList"></ul>
+
+  <h3 id="total">Total: ₹0</h3>
+  <p id="message1"></p>
+
+  <script>
+    let cart = [];
+    let shoppingActive = true;
+
+    function addItem() {
+      if (!shoppingActive) return;
+
+      let name = document.getElementById("itemName").value.trim();
+      let price = Number(document.getElementById("itemPrice").value);
+
+      if (name === "" || price <= 0 || isNaN(price)) {
+        document.getElementById("message1").innerHTML =
+          "Please enter valid item name and price";
+        return;
+      }
+
+      cart.push({ name, price });
+      document.getElementById("message1").innerHTML =
+        `"${name}" added to cart`;
+
+      document.getElementById("itemName").value = "";
+      document.getElementById("itemPrice").value = "";
+
+      displayCart();
+    }
+
+    function removeItem() {
+      if (!shoppingActive) return;
+
+      let index = Number(document.getElementById("removeIndex").value) - 1;
+
+      if (isNaN(index) || index < 0 || index >= cart.length) {
+        document.getElementById("message1").innerHTML =
+          "Invalid item number";
+        return;
+      }
+
+      let removed = cart.splice(index, 1)[0];
+      document.getElementById("message1").innerHTML =
+        `"${removed.name}" removed from cart`;
+
+      document.getElementById("removeIndex").value = "";
+      displayCart();
+    }
+
+    function exitShopping() {
+      let value = document.getElementById("exitInput").value.trim().toLowerCase();
+
+      if (value === "exit") {
+        shoppingActive = false;
+        document.getElementById("message1").innerHTML =
+          "Shopping stopped";
+      } else {
+        document.getElementById("message1").innerHTML =
+          "Type 'exit' to stop shopping";
+      }
+    }
+
+    function displayCart() {
+      let list = document.getElementById("cartList");
+      let total = 0;
+      list.innerHTML = "";
+
+      cart.forEach((item, index) => {
+        let li = document.createElement("li");
+        li.innerText = `${index + 1}. ${item.name} - ₹${item.price}`;
+        list.appendChild(li);
+        total += item.price;
+      });
+
+      document.getElementById("total").innerHTML =
+        "Total: ₹" + total;
+    }
+  </script>
+
+</body>
+</html>
